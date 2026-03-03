@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Due Palline</title>
+
+<style>
+.pallina{
+    width:120px;
+    height:120px;
+    background-color:grey;
+    border-radius:50%;
+    margin:20px;
+}
+.numero{
+    font-size:20px;
+    color:blue;
+}
+</style>
+</head>
+
+<body>
+
+<p>Genero 2 numeri casuali tra 1 e 90</p>
+<button onclick="genera()">Genera numeri</button>
+
+<div id="numero1" class="numero">----</div>
+<div id="pallina1" class="pallina"></div>
+
+<div id="numero2" class="numero">----</div>
+<div id="pallina2" class="pallina"></div>
+
+<script>
+
+function genera(){
+
+    let n1 = Math.floor(Math.random()*90)+1;
+    let n2 = Math.floor(Math.random()*90)+1;
+
+    let numero1 = document.getElementById("numero1");
+    let numero2 = document.getElementById("numero2");
+
+    let pallina1 = document.getElementById("pallina1");
+    let pallina2 = document.getElementById("pallina2");
+
+    numero1.innerHTML = n1;
+    numero2.innerHTML = n2;
+
+    // prima pallina
+    if(n1 <= 45){
+        pallina1.style.backgroundColor = "red";
+    } else {
+        pallina1.style.backgroundColor = "blue";
+    }
+
+    // seconda pallina
+    if(n2 <= 45){
+        pallina2.style.backgroundColor = "red";
+    } else {
+        pallina2.style.backgroundColor = "blue";
+    }
+}
+
+</script>
+
+</body>
+</html>

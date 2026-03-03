@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Tre Palline</title>
+
+<style>
+.pallina{
+    width:120px;
+    height:120px;
+    background-color:grey;
+    border-radius:50%;
+    margin:20px;
+}
+.numero{
+    font-size:20px;
+    color:blue;
+}
+</style>
+</head>
+
+<body>
+
+<p>Genero 3 numeri casuali tra 1 e 90</p>
+<button onclick="genera()">Genera numeri</button>
+
+<div id="numero1" class="numero">----</div>
+<div id="pallina1" class="pallina"></div>
+
+<div id="numero2" class="numero">----</div>
+<div id="pallina2" class="pallina"></div>
+
+<div id="numero3" class="numero">----</div>
+<div id="pallina3" class="pallina"></div>
+
+<script>
+
+function genera(){
+
+    let n1 = Math.floor(Math.random()*90)+1;
+    let n2 = Math.floor(Math.random()*90)+1;
+    let n3 = Math.floor(Math.random()*90)+1;
+
+    document.getElementById("numero1").innerHTML = n1;
+    document.getElementById("numero2").innerHTML = n2;
+    document.getElementById("numero3").innerHTML = n3;
+
+    colora(n1,"pallina1");
+    colora(n2,"pallina2");
+    colora(n3,"pallina3");
+}
+
+function colora(numero,id){
+
+    let pallina = document.getElementById(id);
+
+    if(numero < 30){
+        pallina.style.backgroundColor = "blue";
+    }
+    else if(numero <= 60){
+        pallina.style.backgroundColor = "green";
+    }
+    else{
+        pallina.style.backgroundColor = "red";
+    }
+}
+
+</script>
+
+</body>
+</html>
